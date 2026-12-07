@@ -19,14 +19,5 @@ document.addEventListener("DOMContentLoaded", async () => {
                 link.classList.add("active");
             }
         });
-
-    document.getElementById("closeCharacterBtn")
-        .addEventListener("click", () => {
-
-            localStorage.removeItem("selectedCharacter");
-
-            window.location.href =
-                "selection.html";
-        });
-
+    
 });
