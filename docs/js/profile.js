@@ -69,7 +69,18 @@ function showPhysical() {
 
     setupAutoSave();
 }
-       
+
+function showProfession() {
+
+    document.getElementByID("contentArea").innerHTML = `
+    
+        <h2>Profession</h2>
+
+        ;
+}
+
+   
+
 function loadPhysicalData() {
 
     const key =
