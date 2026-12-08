@@ -45,6 +45,10 @@ function showProfession() {
     document.getElementById("contentArea").innerHTML = `
         <h2>Profession</h2>
         <p>Profession section.</p>
+        
+        <label for="charProfession">Current Profession</label>
+        <input type="text" id="charProfession">
+        
     `;
 }
 
