@@ -1,39 +1,9 @@
 console.log("profile.js loaded");
 
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-        
-        document
-            .querySelectorAll("[data-section]")
-            .forEach(button => {
-    
-                button.addEventListener("click", () => {
-    
-                    const section =
-                        button.dataset.section;
-    
-                    const handler =
-                        sectionHandlers[section];
-    
-                    if (handler) {
-    
-                        handler();
-    
-                    }
-    
-                });
-    
-            });    
+/*
+    SECTION RENDERERS
+*/
 
-        // Default Section    
-        showPhysical();
-
-    }
-);
-
-
-        
 function showPhysical() {
 
     console.log("showPhysical running");
@@ -70,6 +40,101 @@ function showPhysical() {
     setupAutoSave();
 }
 
+function showProfession() {
+
+    document.getElementById("contentArea").innerHTML = `
+        <h2>Profession</h2>
+        <p>Profession section.</p>
+    `;
+}
+
+function showBiography() {
+
+    document.getElementById("contentArea").innerHTML = `
+        <h2>Biography</h2>
+        <p>Biography section.</p>
+    `;
+}
+
+function showFamily() {
+
+    document.getElementById("contentArea").innerHTML = `
+        <h2>Family</h2>
+        <p>Family section.</p>
+    `;
+}
+
+function showHistory() {
+
+    document.getElementById("contentArea").innerHTML = `
+        <h2>History</h2>
+        <p>History section.</p>
+    `;
+}
+
+/*
+    SECTION HANDLERS
+*/
+
+const sectionHandlers = {
+
+    physical: showPhysical,
+
+    profession: showProfession,
+
+    biography: showBiography,
+
+    family: showFamily,
+
+    history: showHistory
+
+};
+
+/*
+    PAGE STARTUP
+*/
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        console.log("DOM loaded");
+
+        document
+            .querySelectorAll("[data-section]")
+            .forEach(button => {
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        const section =
+                            button.dataset.section;
+
+                        const handler =
+                            sectionHandlers[section];
+
+                        if (handler) {
+
+                            handler();
+
+                        }
+
+                    }
+                );
+
+            });
+
+        // Default section when page opens
+        showPhysical();
+
+    }
+);
+
+/*
+    DATA LOADING
+*/
+
 function loadPhysicalData() {
 
     const key =
@@ -102,8 +167,11 @@ function loadPhysicalData() {
 
     document.getElementById("charHair").value =
         character.hair || "";
-
 }
+
+/*
+    AUTO SAVE
+*/
 
 function setupAutoSave() {
 
@@ -131,19 +199,26 @@ function setupAutoSave() {
 
         if (!input) return;
 
-        input.addEventListener("input", () => {
+        input.addEventListener(
+            "input",
+            () => {
 
-            saveField(
-                key,
-                fields[id],
-                input.value
-            );
+                saveField(
+                    key,
+                    fields[id],
+                    input.value
+                );
 
-        });
+            }
+        );
 
     });
 
 }
+
+/*
+    SAVE FIELD
+*/
 
 function saveField(
     key,
@@ -163,19 +238,5 @@ function saveField(
         key,
         JSON.stringify(character)
     );
-
-}
-
-const sectionHandlers = {
-
-    physical: showPhysical,
-
-    profession: showProfession,
-
-    biography: showBiography,
-
-    family: showFamily,
-
-    history: showHistory
 
 }
