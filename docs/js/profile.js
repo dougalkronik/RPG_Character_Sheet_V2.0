@@ -47,7 +47,7 @@ function showProfession() {
         <p>Profession section.</p>
         
         <label for="charProfession">Current Profession</label>
-        <input type="text" id="charProfession">
+        <input type="text" id="currentProfession">
 
         <button id="addProfessionBtn">
             Add Profession
