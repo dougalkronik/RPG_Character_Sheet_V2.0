@@ -2,32 +2,6 @@ document.addEventListener(
     "DOMContentLoaded",
     () => {
 
-        document
-        .querySelectorAll("[data-section]")
-        .forEach(button => {
-
-            button.addEventListener("click", () => {
-
-                const section =
-                    button.dataset.section;
-
-                const handler =
-                    sectionHandlers[section];
-
-                if (handler) {
-
-                    handler();
-
-                }
-
-            });
-
-        // Default Section    
-        showPhysical();
-
-    }
-);
-
 const sectionHandlers = {
 
     physical: showPhysical,
@@ -40,7 +14,37 @@ const sectionHandlers = {
 
     history: showHistory
 
-};
+};        
+        
+        document
+            .querySelectorAll("[data-section]")
+            .forEach(button => {
+    
+                button.addEventListener("click", () => {
+    
+                    const section =
+                        button.dataset.section;
+    
+                    const handler =
+                        sectionHandlers[section];
+    
+                    if (handler) {
+    
+                        handler();
+    
+                    }
+    
+                });
+    
+            });    
+
+        // Default Section    
+        showPhysical();
+
+    }
+);
+
+
         
 function showPhysical() {
 
