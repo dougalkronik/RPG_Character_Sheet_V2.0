@@ -2,6 +2,13 @@ document.addEventListener(
     "DOMContentLoaded",
     () => {
 
+        document
+            .getElementById("physicalBtn")
+            .addEventListener(
+                "click",
+                showPhysical
+            );
+        
         showPhysical();
 
     }
