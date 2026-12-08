@@ -48,6 +48,8 @@ document.addEventListener(
         
 function showPhysical() {
 
+    console.log("showPhysical running");
+
     document.getElementById("contentArea").innerHTML = `
 
         <h2>Physical</h2>
