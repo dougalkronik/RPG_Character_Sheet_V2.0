@@ -1,7 +1,3 @@
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-
 const sectionHandlers = {
 
     physical: showPhysical,
@@ -14,7 +10,11 @@ const sectionHandlers = {
 
     history: showHistory
 
-};        
+};     
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
         
         document
             .querySelectorAll("[data-section]")
