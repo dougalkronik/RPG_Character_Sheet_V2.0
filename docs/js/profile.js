@@ -3,17 +3,45 @@ document.addEventListener(
     () => {
 
         document
-            .getElementById("physicalBtn")
-            .addEventListener(
-                "click",
-                showPhysical
-            );
-        
+        .querySelectorAll("[data-section]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const section =
+                    button.dataset.section;
+
+                const handler =
+                    sectionHandlers[section];
+
+                if (handler) {
+
+                    handler();
+
+                }
+
+            });
+
+        // Default Section    
         showPhysical();
 
     }
 );
 
+const sectionHandlers = {
+
+    physical: showPhysical,
+
+    profession: showProfession,
+
+    biography: showBiography,
+
+    family: showFamily,
+
+    history: showHistory
+
+};
+        
 function showPhysical() {
 
     document.getElementById("contentArea").innerHTML = `
@@ -48,6 +76,30 @@ function showPhysical() {
     setupAutoSave();
 }
 
+function showProfession() {
+    document.getElementById("contentArea").innerHTML = `
+
+        <h2>Profession</h2>
+}
+
+function showBiography() {
+    document.getElementById("contentArea").innerHTML = `
+
+        <h2>Biography</h2>
+}
+
+function showFamily() {
+    document.getElementById("contentArea").innerHTML = `
+
+        <h2>Family</h2>
+}   
+
+function showHistory() {
+    document.getElementById("contentArea").innerHTML = `
+
+        <h2>History</h2>
+}
+        
 function loadPhysicalData() {
 
     const key =
