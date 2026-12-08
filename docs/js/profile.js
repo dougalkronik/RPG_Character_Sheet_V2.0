@@ -48,9 +48,108 @@ function showProfession() {
         
         <label for="charProfession">Current Profession</label>
         <input type="text" id="charProfession">
+
+        <button id="addProfessionBtn">
+            Add Profession
+        </button>
+
+        <h3>Profession History</h3>
+
+        <ul id="professionHistory"></ul>
         
     `;
+
+    loadProfessionHistory();
+
+    document
+        .getElementById("addProfession")
+        .addEventListener(
+            "click",
+            addProfession
+        );
 }
+
+function addProfession() {
+
+    const profession =
+        document
+            .getElementById("currentProfession")
+            .value
+            .trim();
+
+    if (!profession) return;
+
+    const key =
+        localStorage.getItem("currentCharacter");
+
+    if (!key) return;
+
+    const character =
+        JSON.parse(
+            localStorage.getItem(key)
+        ) || {};
+
+    if (!character.professions) {
+
+        character.professions = [];
+
+    }
+
+    character.professions.push(
+        profession
+    );
+
+    localStorage.setItem(
+        key,
+        JSON.stringify(character)
+    );
+
+    document
+        .getElementById("currentProfession")
+        .value = "";
+
+    loadProfessionHistory();
+
+}
+
+function loadProfessionHistory() {
+
+    const key =
+        localStorage.getItem("currentCharacter");
+
+    if (!key) return;
+
+    const character =
+        JSON.parse(
+            localStorage.getItem(key)
+        ) || {};
+
+    const history =
+        character.professions || [];
+
+    const historyList =
+        document.getElementById(
+            "professionHistory"
+        );
+
+    historyList.innerHTML = "";
+
+    [...history]
+        .reverse()
+        .forEach(profession => {
+
+            const li =
+                document.createElement("li");
+
+            li.textContent =
+                profession;
+
+            historyList.appendChild(li);
+
+        });
+
+}
+
 
 function showBiography() {
 
