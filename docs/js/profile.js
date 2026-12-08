@@ -69,31 +69,7 @@ function showPhysical() {
 
     setupAutoSave();
 }
-
-function showProfession() {
-    document.getElementById("contentArea").innerHTML = `
-
-        <h2>Profession</h2>
-}
-
-function showBiography() {
-    document.getElementById("contentArea").innerHTML = `
-
-        <h2>Biography</h2>
-}
-
-function showFamily() {
-    document.getElementById("contentArea").innerHTML = `
-
-        <h2>Family</h2>
-}   
-
-function showHistory() {
-    document.getElementById("contentArea").innerHTML = `
-
-        <h2>History</h2>
-}
-        
+       
 function loadPhysicalData() {
 
     const key =
