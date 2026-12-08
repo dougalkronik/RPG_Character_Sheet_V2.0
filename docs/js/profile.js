@@ -1,16 +1,4 @@
-const sectionHandlers = {
-
-    physical: showPhysical,
-
-    profession: showProfession,
-
-    biography: showBiography,
-
-    family: showFamily,
-
-    history: showHistory
-
-};     
+console.log("profile.js loaded");
 
 document.addEventListener(
     "DOMContentLoaded",
@@ -202,3 +190,16 @@ function saveField(
 
 }
 
+const sectionHandlers = {
+
+    physical: showPhysical,
+
+    profession: showProfession,
+
+    biography: showBiography,
+
+    family: showFamily,
+
+    history: showHistory
+
+};     
