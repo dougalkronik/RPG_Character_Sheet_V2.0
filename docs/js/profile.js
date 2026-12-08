@@ -46,7 +46,7 @@ function showProfession() {
         <h2>Profession</h2>
         <p>Profession section.</p>
         
-        <label for="charProfession">Current Profession</label>
+        <label for="currentProfession">Current Profession</label>
         <input type="text" id="currentProfession">
 
         <button id="addProfessionBtn">
@@ -62,7 +62,7 @@ function showProfession() {
     loadProfessionHistory();
 
     document
-        .getElementById("addProfession")
+        .getElementById("addProfessionBtn")
         .addEventListener(
             "click",
             addProfession
