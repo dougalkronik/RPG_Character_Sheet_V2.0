@@ -310,6 +310,9 @@ document.addEventListener(
     
 function loadPhysicalData() {
 
+/*-------------------------
+    Remove and replaced code
+    
     const key =
         localStorage.getItem("currentCharacter");
 
@@ -319,7 +322,12 @@ function loadPhysicalData() {
         JSON.parse(
             localStorage.getItem(key)
         ) || {};
+        
+--------------------------- */
 
+    const character = 
+        getCurrentCharacter();
+    
     document.getElementById("charName").value =
         character.name || "";
 
