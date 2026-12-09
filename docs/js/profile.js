@@ -12,26 +12,30 @@ function showPhysical() {
 
         <h2>Physical</h2>
 
-        <label for="charName">Character Name</label>
-        <input type="text" id="charName">
+        <div class="physical-grid">
 
-        <label for="charSpecies">Species / Kin</label>
-        <input type="text" id="charSpecies">
+            <label for="charName">Character Name</label>
+            <input type="text" id="charName">
+    
+            <label for="charSpecies">Species / Kin</label>
+            <input type="text" id="charSpecies">
+    
+            <label for="charGender">Gender</label>
+            <input type="text" id="charGender">
+    
+            <label for="charHeight">Height</label>
+            <input type="text" id="charHeight">
+    
+            <label for="charWeight">Weight</label>
+            <input type="text" id="charWeight">
+    
+            <label for="charSkin">Skin Colour</label>
+            <input type="text" id="charSkin">
+    
+            <label for="charHair">Hair Colour</label>
+            <input type="text" id="charHair">
 
-        <label for="charGender">Gender</label>
-        <input type="text" id="charGender">
-
-        <label for="charHeight">Height</label>
-        <input type="text" id="charHeight">
-
-        <label for="charWeight">Weight</label>
-        <input type="text" id="charWeight">
-
-        <label for="charSkin">Skin Colour</label>
-        <input type="text" id="charSkin">
-
-        <label for="charHair">Hair Colour</label>
-        <input type="text" id="charHair">
+        </div>
 
     `;
 
