@@ -1,9 +1,43 @@
 
-function showExperience( {
-  <h2>Experience</h2>
-});
+function showExperience() {
 
-  
+    document.getElementById("contentArea").innerHTML = `
+        <h2>Experience</h2>
+        <p>Experience section.</p>
+    `;
+}
+
+function showPhysical_Aspects() {
+
+    document.getElementById("contentArea").innerHTML = `
+        <h2>Physical Aspects</h2>
+        <p>Physical section.</p>
+    `;
+}
+
+function showMental_Aspects() {
+
+    document.getElementById("contentArea").innerHTML = `
+        <h2>Mental Aspects</h2>
+        <p>Mental section.</p>
+    `;
+}
+
+function showAbilities() {
+
+    document.getElementById("contentArea").innerHTML = `
+        <h2>Abilities</h2>
+        <p>Abilities section.</p>
+    `;
+}
+
+function showSkills() {
+
+    document.getElementById("contentArea").innerHTML = `
+        <h2>Skills</h2>
+        <p>Skills section.</p>
+    `;
+}
 
 /* ========================
     SECTION HANDLERS
