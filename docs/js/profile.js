@@ -147,18 +147,65 @@ function loadProfessionHistory() {
     historyList.innerHTML = "";
 
     [...history]
-        .reverse()
-        .forEach(profession => {
+    .reverse()
+    .forEach((profession, reversedIndex) => {
 
-            const li =
-                document.createElement("li");
+        const actualIndex =
+            history.length - 1 - reversedIndex;
 
-            li.textContent =
-                profession;
+        const li =
+            document.createElement("li");
 
-            historyList.appendChild(li);
+        li.innerHTML = `
+            ${profession}
+            <button
+                class="deleteProfessionBtn"
+                data-index="${actualIndex}">
+                Delete
+            </button>
+        `;
 
-        });
+        li.querySelector(".deleteProfessionBtn")
+            .addEventListener("click", () => {
+
+                deleteProfession(
+                    actualIndex
+                );
+
+            });
+
+        historyList.appendChild(li);
+
+    });
+
+}
+
+function deleteProfession(index) {
+
+    const key =
+        localStorage.getItem("currentCharacter");
+
+    if (!key) return;
+
+    const character =
+        JSON.parse(
+            localStorage.getItem(key)
+        ) || {};
+
+    character.professions =
+        character.professions || [];
+
+    character.professions.splice(
+        index,
+        1
+    );
+
+    localStorage.setItem(
+        key,
+        JSON.stringify(character)
+    );
+
+    loadProfessionHistory();
 
 }
 
