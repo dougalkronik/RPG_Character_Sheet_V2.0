@@ -1,8 +1,12 @@
 console.log("profile.js loaded");
 
-/*
+/* ========================
     SECTION RENDERERS
-*/
+=========================== */ 
+
+/* ------------------------
+    Physical Section
+--------------------------- */ 
 
 function showPhysical() {
 
@@ -43,6 +47,10 @@ function showPhysical() {
 
     setupAutoSave();
 }
+
+/* ------------------------
+    Profession Section
+--------------------------- */
 
 function showProfession() {
 
@@ -154,6 +162,9 @@ function loadProfessionHistory() {
 
 }
 
+/* ------------------------
+    Biography Section
+--------------------------- */
 
 function showBiography() {
 
@@ -163,6 +174,10 @@ function showBiography() {
     `;
 }
 
+/* ------------------------
+    Family Section
+--------------------------- */
+
 function showFamily() {
 
     document.getElementById("contentArea").innerHTML = `
@@ -170,6 +185,10 @@ function showFamily() {
         <p>Family section.</p>
     `;
 }
+
+/* ------------------------
+    History Section
+--------------------------- */
 
 function showHistory() {
 
@@ -179,9 +198,9 @@ function showHistory() {
     `;
 }
 
-/*
+/* ========================
     SECTION HANDLERS
-*/
+=========================== */
 
 const sectionHandlers = {
 
@@ -197,9 +216,9 @@ const sectionHandlers = {
 
 };
 
-/*
-    PAGE STARTUP
-*/
+/* ========================
+    PAGE SETUP
+=========================== */
 
 document.addEventListener(
     "DOMContentLoaded",
@@ -238,10 +257,10 @@ document.addEventListener(
     }
 );
 
-/*
+/* ========================
     DATA LOADING
-*/
-
+=========================== */
+    
 function loadPhysicalData() {
 
     const key =
@@ -276,10 +295,10 @@ function loadPhysicalData() {
         character.hair || "";
 }
 
-/*
+/* ========================
     AUTO SAVE
-*/
-
+=========================== */
+    
 function setupAutoSave() {
 
     const key =
@@ -323,9 +342,9 @@ function setupAutoSave() {
 
 }
 
-/*
+/* -------------------
     SAVE FIELD
-*/
+---------------------- */
 
 function saveField(
     key,
