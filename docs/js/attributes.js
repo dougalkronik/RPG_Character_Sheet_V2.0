@@ -5,8 +5,39 @@ function showExperience() {
         <h2>Experience</h2>
         <p>Experience section.</p>
         
-        
+        <hr>
+        <div class="experience-grid">
+            <label for="expAccumulated">Accumulated</label>
+            <input
+                type="number"
+                id="expAccumulated"
+                name="expAccumulated"
+                value="0"
+                step="1"
+            >
+
+            <div class="form-group">
+            <label for="expSpent">Spent</label>
+            <input
+                type="number"
+                id="expSpent"
+                name="expSpent"
+                value="0"
+                step="1"
+            >
+        </div>
+                    
     `;
+
+    loadField("expAccumulated");
+    loadField("expSpent");
+
+    document.getElementById("expAccumulated")
+        .addEventListener("input", () => saveField("expAccumulated"));
+
+    document.getElementById("expSpent")
+        .addEventListener("input", () => saveField("expSpent"));
+    
 }
 
 function showPhysical_Aspects() {
