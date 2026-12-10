@@ -23,6 +23,7 @@ function showExperience() {
                 name="expAccumulated"
                 value="0"
                 step="1"
+                min="0"
             >
 
             <div class="form-group">
@@ -33,28 +34,17 @@ function showExperience() {
                 name="expSpent"
                 value="0"
                 step="1"
+                min="0"
             >
         </div>
                     
     `;
 
-    loadField(
-        "expAccumulated",
+    initializeField(
         "expAccumulated"
     );
 
-    loadField(
-        "expSpent",
-        "expSpent"
-    );
-
-    setupAutoSave(
-        "expAccumulated",
-        "expAccumulated"
-    );
-
-    setupAutoSave(
-        "expSpent",
+    initializeField(
         "expSpent"
     );
 
