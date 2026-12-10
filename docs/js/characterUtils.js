@@ -1,9 +1,9 @@
 
 /* =================================
-     CURRENT CHARACTER
-==================================== */     
+   CURRENT CHARACTER
+==================================== */
 
-function getCurrentCharacter() {
+export function getCurrentCharacter() {
 
     const key =
         localStorage.getItem(
@@ -17,10 +17,9 @@ function getCurrentCharacter() {
     return JSON.parse(
         localStorage.getItem(key)
     );
-
 }
 
-function saveCharacter(character) {
+export function saveCharacter(character) {
 
     const key =
         localStorage.getItem(
@@ -35,14 +34,96 @@ function saveCharacter(character) {
         key,
         JSON.stringify(character)
     );
-
 }
 
 /* =================================
-     CURRENT CHARACTER PROFESSION
+   FIELD HELPERS
 ==================================== */
 
-function getCurrentProfession(character) {
+export function loadField(
+    fieldId,
+    propertyName
+) {
+
+    const character =
+        getCurrentCharacter();
+
+    if (!character) {
+        return;
+    }
+
+    const field =
+        document.getElementById(
+            fieldId
+        );
+
+    if (!field) {
+        return;
+    }
+
+    field.value =
+        character[propertyName] ?? "";
+}
+
+export function saveField(
+    fieldId,
+    propertyName
+) {
+
+    const character =
+        getCurrentCharacter();
+
+    if (!character) {
+        return;
+    }
+
+    const field =
+        document.getElementById(
+            fieldId
+        );
+
+    if (!field) {
+        return;
+    }
+
+    character[propertyName] =
+        field.value;
+
+    saveCharacter(character);
+}
+
+export function setupAutoSave(
+    fieldId,
+    propertyName
+) {
+
+    const field =
+        document.getElementById(
+            fieldId
+        );
+
+    if (!field) {
+        return;
+    }
+
+    field.addEventListener(
+        "input",
+        () => {
+            saveField(
+                fieldId,
+                propertyName
+            );
+        }
+    );
+}
+
+/* =================================
+   PROFESSIONS
+==================================== */
+
+export function getCurrentProfession(
+    character
+) {
 
     if (
         !character ||
@@ -53,5 +134,4 @@ function getCurrentProfession(character) {
     }
 
     return character.professions.at(-1);
-
 }
