@@ -1,4 +1,13 @@
 
+import {
+    getCurrentCharacter,
+    saveCharacter,
+    loadField,
+    saveField,
+    setupAutoSave,
+    getCurrentProfession
+} from "./characterUtils.js";
+
 function showExperience() {
 
     document.getElementById("contentArea").innerHTML = `
