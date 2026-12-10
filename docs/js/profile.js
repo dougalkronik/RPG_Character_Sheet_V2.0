@@ -1,6 +1,7 @@
 console.log("profile.js loaded");
 
 import {
+    initializeField,
     getCurrentCharacter,
     saveCharacter,
     loadField,
