@@ -54,9 +54,20 @@ function showPhysical() {
 
     `;
 
-    loadPhysicalData();
+    initializeField("charName");
 
-    setupAutoSave();
+    initializeField("charSpecies");
+   
+    initializeField("charGender");
+    
+    initializeField("charHeight");
+    
+    initializeField("charWeight");
+    
+    initializeField("charSkin");
+    
+    initializeField("charHair");
+
 }
 
 /* ------------------------
@@ -363,7 +374,7 @@ function loadPhysicalData() {
 
 /* ========================
     AUTO SAVE
-=========================== */
+===========================
     
 function setupAutoSave() {
 
@@ -406,11 +417,11 @@ function setupAutoSave() {
 
     });
 
-}
+} */
 
 /* -------------------
     SAVE FIELD
----------------------- */
+---------------------- 
 
 function saveField(
     key,
@@ -431,4 +442,4 @@ function saveField(
         JSON.stringify(character)
     );
 
-}
+}*/
