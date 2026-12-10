@@ -4,6 +4,7 @@ function showExperience() {
     document.getElementById("contentArea").innerHTML = `
         <h2>Experience</h2>
         <p>Experience section.</p>
+        <div="experience-grid">
         <hr>
 
         <label>Accumulated</label>
@@ -11,6 +12,7 @@ function showExperience() {
 
         <label>Spent</label>
         <input type="number" id="expSpent" min="0">
+        </div>
         
     `;
 }
