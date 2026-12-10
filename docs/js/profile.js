@@ -54,19 +54,19 @@ function showPhysical() {
 
     `;
 
-    initializeField("charName");
+    initializeField("charName", "name");
 
-    initializeField("charSpecies");
+    initializeField("charSpecies", "species");
    
-    initializeField("charGender");
+    initializeField("charGender", "gender");
     
-    initializeField("charHeight");
+    initializeField("charHeight", "height");
     
-    initializeField("charWeight");
+    initializeField("charWeight", "weight");
     
-    initializeField("charSkin");
+    initializeField("charSkin", "skin");
     
-    initializeField("charHair");
+    initializeField("charHair", "hair");
 
 }
 
@@ -326,120 +326,4 @@ document.addEventListener(
     }
 );
 
-/* ========================
-    DATA LOADING
-=========================== */
-    
-function loadPhysicalData() {
 
-/*-------------------------
-    Remove and replaced code
-    
-    const key =
-        localStorage.getItem("currentCharacter");
-
-    if (!key) return;
-
-    const character =
-        JSON.parse(
-            localStorage.getItem(key)
-        ) || {};
-        
---------------------------- */
-
-    const character = 
-        getCurrentCharacter();
-    
-    document.getElementById("charName").value =
-        character.name || "";
-
-    document.getElementById("charSpecies").value =
-        character.species || "";
-
-    document.getElementById("charGender").value =
-        character.gender || "";
-
-    document.getElementById("charHeight").value =
-        character.height || "";
-
-    document.getElementById("charWeight").value =
-        character.weight || "";
-
-    document.getElementById("charSkin").value =
-        character.skin || "";
-
-    document.getElementById("charHair").value =
-        character.hair || "";
-}
-
-/* ========================
-    AUTO SAVE
-===========================
-    
-function setupAutoSave() {
-
-    const key =
-        localStorage.getItem("currentCharacter");
-
-    if (!key) return;
-
-    const fields = {
-
-        charName: "name",
-        charSpecies: "species",
-        charGender: "gender",
-        charHeight: "height",
-        charWeight: "weight",
-        charSkin: "skin",
-        charHair: "hair"
-
-    };
-
-    Object.keys(fields).forEach(id => {
-
-        const input =
-            document.getElementById(id);
-
-        if (!input) return;
-
-        input.addEventListener(
-            "input",
-            () => {
-
-                saveField(
-                    key,
-                    fields[id],
-                    input.value
-                );
-
-            }
-        );
-
-    });
-
-} */
-
-/* -------------------
-    SAVE FIELD
----------------------- 
-
-function saveField(
-    key,
-    field,
-    value
-) {
-
-    const character =
-        JSON.parse(
-            localStorage.getItem(key)
-        ) || {};
-
-    character[field] =
-        value.trim();
-
-    localStorage.setItem(
-        key,
-        JSON.stringify(character)
-    );
-
-}*/
