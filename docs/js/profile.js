@@ -1,5 +1,15 @@
 console.log("profile.js loaded");
 
+import {
+    getCurrentCharacter,
+    saveCharacter,
+    loadField,
+    saveField,
+    setupAutoSave,
+    getCurrentProfession
+} from "./characterUtils.js";
+
+
 /* ========================
     SECTION RENDERERS
 =========================== */ 
