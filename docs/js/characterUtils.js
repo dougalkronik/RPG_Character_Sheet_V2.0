@@ -1,3 +1,21 @@
+/* =================================
+   FIELD INITIALIZATION
+==================================== */
+
+export function initializeField(
+    fieldId,
+    propertyName = fieldId
+) {
+    loadField(
+        fieldId,
+        propertyName
+    );
+
+    setupAutoSave(
+        fieldId,
+        propertyName
+    );
+}
 
 /* =================================
    CURRENT CHARACTER
