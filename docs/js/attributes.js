@@ -38,15 +38,26 @@ function showExperience() {
                     
     `;
 
-    loadField("expAccumulated");
-    loadField("expSpent");
+    loadField(
+        "expAccumulated",
+        "expAccumulated"
+    );
 
-    document.getElementById("expAccumulated")
-        .addEventListener("input", () => saveField("expAccumulated"));
+    loadField(
+        "expSpent",
+        "expSpent"
+    );
 
-    document.getElementById("expSpent")
-        .addEventListener("input", () => saveField("expSpent"));
-    
+    setupAutoSave(
+        "expAccumulated",
+        "expAccumulated"
+    );
+
+    setupAutoSave(
+        "expSpent",
+        "expSpent"
+    );
+
 }
 
 function showPhysical_Aspects() {
