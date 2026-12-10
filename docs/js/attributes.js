@@ -1,5 +1,6 @@
 
 import {
+    initializeField,
     getCurrentCharacter,
     saveCharacter,
     loadField,
